@@ -5,97 +5,97 @@ using namespace std;
 
 int main()
 {
-    int action = 0, algo, n;
-    int mass[1000];
+int action = 0, algo, n;
+int mass[1000];
 
-    srand(time(0));
-    setlocale(LC_ALL, "Russian");
+srand(time(0));
+setlocale(LC_ALL, "Russian");
 
-    while (action != 3)
+while (action != 3)
+{
+    cout << "Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ðµ:\n";
+    cout << "1. Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° Ð¼Ð°ÑÑÐ¸Ð²Ð° Ð¿Ð¾ ÑƒÐ±Ñ‹Ð²Ð°Ð½Ð¸ÑŽ.\n";
+    cout << "2. Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° Ð¼Ð°ÑÑÐ¸Ð²Ð° Ð¿Ð¾ Ð²Ð¾Ð·Ñ€Ð°ÑÑ‚Ð°Ð½Ð¸ÑŽ.\n";
+    cout << "3. Ð’Ñ‹Ñ…Ð¾Ð´.\n";
+    cout << "ÐžÑ‚Ð²ÐµÑ‚: ";
+    cin >> action;
+
+    if (action == 1 || action == 2)
     {
-        cout << "Âûáåðèòå äåéñòâèå:\n";
-        cout << "1. Ñîðòèðîâêà ìàññèâà ïî óáûâàíèþ.\n";
-        cout << "2. Ñîðòèðîâêà ìàññèâà ïî âîçðàñòàíèþ.\n";
-        cout << "3. Âûõîä.\n";
-        cout << "Îòâåò: ";
-        cin >> action;
+        cout << "\nÐ’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÑƒ:\n";
+        cout << "1. ÐŸÑ€Ð¾ÑÑ‚Ð¾Ð¹ Ð¾Ð±Ð¼ÐµÐ½\n";
+        cout << "2. ÐŸÑ€Ð¾ÑÑ‚Ñ‹Ðµ Ð²ÑÑ‚Ð°Ð²ÐºÐ¸\n";
+        cout << "3. ÐŸÑ€Ð¾ÑÑ‚Ð¾Ð¹ Ð²Ñ‹Ð±Ð¾Ñ€\n";
+        cout << "4. Ð¨ÐµÐ»Ð»Ð°\n";
+        cout << "5. ÐŸÐ¸Ñ€Ð°Ð¼Ð¸Ð´Ð°Ð»ÑŒÐ½Ð°Ñ\n";
+        cout << "6. Ð‘Ñ‹ÑÑ‚Ñ€Ð°Ñ\n";
+        cout << "7. Ð’Ñ‹Ñ…Ð¾Ð´.\n";
+        cout << "ÐžÑ‚Ð²ÐµÑ‚: ";
+        cin >> algo;
 
-        if (action == 1 || action == 2)
+        if (algo >= 1 && algo <= 6)
         {
-            cout << "\nÂûáåðèòå ñîðòèðîâêó:\n";
-            cout << "1. Ïðîñòîé îáìåí\n";
-            cout << "2. Ïðîñòûå âñòàâêè\n";
-            cout << "3. Ïðîñòîé âûáîð\n";
-            cout << "4. Øåëëà\n";
-            cout << "5. Ïèðàìèäàëüíàÿ\n";
-            cout << "6. Áûñòðàÿ\n";
-            cout << "7. Âûõîä.\n";
-            cout << "Îòâåò: ";
-            cin >> algo;
+            cout << "\nÐ’Ð²ÐµÐ´Ð¸Ñ‚Ðµ ÐºÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð¼Ð°ÑÑÐ¸Ð²Ð° (Ð´Ð¾ 1000): ";
+            cin >> n;
 
-            if (algo >= 1 && algo <= 6)
+            if (n >= 1 && n <= 1000)
             {
-                cout << "\nÂâåäèòå êîëè÷åñòâî ýëåìåíòîâ ìàññèâà (äî 1000): ";
-                cin >> n;
+                for (int i = 0; i < n; i++)
+                    mass[i] = rand() % 100;
 
-                if (n >= 1 && n <= 1000)
+                cout << "Ð’Ð²ÐµÐ´ÐµÐ½Ð½Ñ‹Ð¹ Ð¼Ð°ÑÑÐ¸Ð²:\n";
+                for (int i = 0; i < n; i++)
+                    cout << mass[i] << "\t";
+                cout << endl;
+
+                switch (algo)
                 {
-                    for (int i = 0; i < n; i++)
-                        mass[i] = rand() % 100;
-
-                    cout << "Ââåäåííûé ìàññèâ:\n";
-                    for (int i = 0; i < n; i++)
-                        cout << mass[i] << "\t";
-                    cout << endl;
-
-                    switch (algo)
-                    {
-                    case 1:
-                        if (action == 2) pr_obmen_asc(mass, n);
-                        else pr_obmen_desc(mass, n);
-                        break;
-                    case 2:
-                        if (action == 2) pr_vst_asc(mass, n);
-                        else pr_vst_desc(mass, n);
-                        break;
-                    case 3:
-                        if (action == 2) pr_vybor_asc(mass, n);
-                        else pr_vybor_desc(mass, n);
-                        break;
-                    case 4:
-                        if (action == 2) sort_shell_asc(mass, n);
-                        else sort_shell_desc(mass, n);
-                        break;
-                    case 5:
-                        if (action == 2) sort_heap_asc(mass, n);
-                        else sort_heap_desc(mass, n);
-                        break;
-                    case 6:
-                        if (action == 2) sort_quick_asc(mass, n);
-                        else sort_quick_desc(mass, n);
-                        break;
-                    }
-
-                    cout << "----------------------------------------\n";
-                    cout << "Îòñîðòèðîâàííûé ìàññèâ:\n";
-                    for (int i = 0; i < n; i++)
-                        cout << mass[i] << "\t";
-                    cout << "\n\n";
+                case 1:
+                    if (action == 2) pr_obmen_asc(mass, n);
+                    else pr_obmen_desc(mass, n);
+                    break;
+                case 2:
+                    if (action == 2) pr_vst_asc(mass, n);
+                    else pr_vst_desc(mass, n);
+                    break;
+                case 3:
+                    if (action == 2) pr_vybor_asc(mass, n);
+                    else pr_vybor_desc(mass, n);
+                    break;
+                case 4:
+                    if (action == 2) sort_shell_asc(mass, n);
+                    else sort_shell_desc(mass, n);
+                    break;
+                case 5:
+                    if (action == 2) sort_heap_asc(mass, n);
+                    else sort_heap_desc(mass, n);
+                    break;
+                case 6:
+                    if (action == 2) sort_quick_asc(mass, n);
+                    else sort_quick_desc(mass, n);
+                    break;
                 }
-                else
-                {
-                    cout << "Íåâåðíûé ðàçìåð ìàññèâà.\n\n";
-                }
+
+                cout << "----------------------------------------\n";
+                cout << "ÐžÑ‚ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ð¹ Ð¼Ð°ÑÑÐ¸Ð²:\n";
+                for (int i = 0; i < n; i++)
+                    cout << mass[i] << "\t";
+                cout << "\n\n";
             }
-            else if (algo != 7)
+            else
             {
-                cout << "Âûáðàííîé ñîðòèðîâêè íåò.\n\n";
+                cout << "ÐÐµÐ²ÐµÑ€Ð½Ñ‹Ð¹ Ñ€Ð°Ð·Ð¼ÐµÑ€ Ð¼Ð°ÑÑÐ¸Ð²Ð°.\n\n";
             }
         }
-        else if (action != 3)
+        else if (algo != 7)
         {
-            cout << "Âûáðàííîãî äåéñòâèÿ íåò.\n\n";
+            cout << "Ð’Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð¾Ð¹ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ¸ Ð½ÐµÑ‚.\n\n";
         }
     }
-    return 0;
+    else if (action != 3)
+    {
+        cout << "Ð’Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð¾Ð³Ð¾ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ñ Ð½ÐµÑ‚.\n\n";
+    }
+}
+return 0;
 }
